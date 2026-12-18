@@ -1,0 +1,60 @@
+/* @tema
+   nome: cobre
+   composicao: tipo
+   fontes: playfair-dmsans
+   seta: simples
+   cursor: nenhum
+   cor: #1C1114
+   fundo: profundo
+   secoes: abertas
+*/
+/* Tema COBRE: o cobre e o dourado do logo da clínica sobre vinho profundo na versão escura e branco quente na clara; cobre nos títulos e dourado só em detalhe. Serifa Playfair Display e texto DM Sans; cantos 20/32/16.
+   Fundo com profundidade (luz da cor da marca, grade fina e partículas) e seções abertas, sem caixa em volta de texto. */
+:root{
+  --marca:#7A3340;
+  --marca-2:#5A2230;
+  --noite:#1C1114;
+  --noite-2:#261619;
+  --sup:#3A2027;
+  --dia:#FBF6F2;
+  --dia-2:#F3E8E2;
+  --tinta-e:#F8EEEA;
+  --apoio-e:#DDC6BF;
+  --apoio-c:#6E5350;
+  --tinta-c:#2B191C;
+  --detalhe:#DDB27A;
+  --detalhe-c:#7C5822;
+  --serifa:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --canto:20px;
+  --canto-g:32px;
+  --canto-p:16px;
+  --sombra-cartao:none;
+  --sel-f:var(--detalhe);--sel-t:var(--noite);
+  --pular-f:var(--tinta-e);--pular-t:var(--noite);
+  --previa-f:rgba(28,17,20,.86);--previa-borda:var(--detalhe);--previa-t:var(--tinta-e);
+  --halo-1:240,200,185;--halo-2:232,200,150;
+  --capa-f:#120A0C;--ct-f:var(--marca-2);--ct-t:#FFF5F1;--ct-a:#F1D9D2;--mini-f:var(--sup);
+  --idx-f:var(--sup);--idx-t:var(--tinta-e);--idx-t-on:var(--noite);--idx-brilho:var(--detalhe);
+  --faixa-f:var(--sup);--faixa-t:var(--tinta-e);--faixa-a:var(--detalhe);
+  --pn-a:var(--marca);--pn-b:var(--marca-2);--pn-tinta:#FFF5F1;--pn-apoio:#F1D9D2;--pn-realce:#FFD9C8;
+  --pn-bt-f:#FFF5F1;--pn-bt-t:#5A2230;--pn-bt-h:#FFFFFF;--pn-brilho:#EDCB98;--pn-aro:rgba(255,245,241,.9);
+  --tela-f:var(--noite);--veu-dlg:rgba(28,17,20,.72)
+}
+html[data-modo="escuro"]{--base:var(--noite);--alt:var(--noite-2);--painel-c:var(--sup);--tinta:var(--tinta-e);--apoio:var(--apoio-e);--realce:#EDB08F;
+  --macio:rgba(248,238,234,.06);--macio-2:rgba(248,238,234,.12);--guia:rgba(221,198,191,.1);--cartao:var(--sup);
+  --bt-f:var(--tinta-e);--bt-t:var(--noite);--bt-h:#FFFFFF;--luz:rgba(221,178,122,.08);--folha:var(--sup);--brilho:var(--detalhe);--erro:#F2A7A0;--aro:rgba(248,238,234,.9);--aro-luz:248,238,234;--veu:28,17,20;--veu-a:.6;
+  --luz-frente:var(--luz);--dlg-f:var(--sup);--anel-campo:rgba(221,198,191,.6);--erro-p:#F2A7A0;
+  --fundo-luz-a:rgba(122,51,64,.40);--fundo-luz-b:rgba(221,178,122,.1);--fundo-alto:#2B171C;--fundo-baixo:#140B0D;--fundo-grade:rgba(221,198,191,.045);
+  --part-a:rgba(221,178,122,.55);--part-b:rgba(237,176,143,.4);--alt-vela:rgba(38,22,25,.5);--linha-sec:rgba(221,198,191,.16)}
+html[data-modo="claro"]{--base:var(--dia);--alt:var(--dia-2);--painel-c:#FFFFFF;--tinta:var(--tinta-c);--apoio:var(--apoio-c);--realce:#9C4A2B;
+  --macio:rgba(43,25,28,.05);--macio-2:rgba(43,25,28,.1);--guia:rgba(43,25,28,.1);--cartao:#FFFFFF;
+  --sombra-cartao:0 1px 2px rgba(43,25,28,.06),0 6px 14px -6px rgba(43,25,28,.12),0 18px 36px -18px rgba(90,34,48,.2);
+  --bt-f:var(--tinta-c);--bt-t:var(--dia);--bt-h:#4A2229;--luz:rgba(124,88,34,.07);--folha:#FFFFFF;--brilho:var(--detalhe-c);--erro:#9C2F2F;--aro:var(--tinta-c);--aro-luz:43,25,28;--veu:251,246,242;--veu-a:.62;
+  --luz-frente:rgba(255,255,255,.95);--dlg-f:#FFFFFF;--anel-campo:rgba(43,25,28,.5);--erro-p:#9C2F2F;
+  --fundo-luz-a:rgba(122,51,64,.09);--fundo-luz-b:rgba(124,88,34,.16);--fundo-alto:#F5E8E4;--fundo-baixo:#F9F1ED;--fundo-grade:rgba(90,34,48,.05);
+  --part-a:rgba(124,88,34,.4);--part-b:rgba(122,51,64,.28);--alt-vela:rgba(243,232,226,.55);--linha-sec:rgba(43,25,28,.14)}
+/* desta página: o nome tem 12 letras na segunda linha ("Pele e Olhos"); o nome grande da composição "tipo" encolhe para
+   caber na coluna (390: 66 px; computador: 90 px) e o logo fica inteiro no círculo */
+html[data-comp="tipo"]{--nome:clamp(50px,17vw,min(14vh,90px))}
+html[data-comp="tipo"] .ab-fig{--foco:50% 50%}

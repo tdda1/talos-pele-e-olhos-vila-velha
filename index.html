@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="pt-BR" data-modo="escuro" data-comp="tipo" data-fundo="profundo" data-secoes="abertas">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Pele e Olhos | Oftalmologia e dermatologia · Página de links</title>
+<meta name="description" content="Clínica Pele e Olhos, oftalmologia e dermatologia em Vila Velha (ES): agendamento pelo WhatsApp, horário, endereço e redes.">
+<meta name="theme-color" content="#1C1114">
+<!-- PRÉVIA: fora dos buscadores -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Clínica Pele e Olhos">
+<meta property="og:title" content="Clínica Pele e Olhos | Oftalmologia e dermatologia">
+<meta property="og:description" content="Oftalmologia e dermatologia">
+<meta property="og:image" content="https://tdda1.github.io/talos-pele-e-olhos-vila-velha/assets/og.jpg">
+<meta property="og:url" content="https://tdda1.github.io/talos-pele-e-olhos-vila-velha/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- antes da primeira pintura:
+     (1) a versão escolhida, clara ou escura (a escura é a padrão); ?modo=claro ou ?modo=escuro mostra uma versão só
+         naquela visita, sem guardar a escolha no aparelho (para fotografar e revisar);
+     (2) carregamento + vinheta, uma vez por sessão: nas visitas seguintes a página abre direto.
+         Não tocam com ?sem-vinheta nem com endereço de seção (#). Com movimento reduzido, só um apagar de 0,5 s.
+         A subida do nome espera as fontes, no máximo 1,2 s.
+     Sem este script não há vinheta: a abertura aparece direto. -->
+<script>(function(d){try{var q=location.search.match(/[?&]modo=(claro|escuro)\b/),m=q?q[1]:localStorage.getItem("l02-modo");if(m==="escuro"||m==="claro")d.setAttribute("data-modo",m)}catch(e){}
+try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;var v=null;try{v=sessionStorage.getItem("l02-vinheta")}catch(e){}if(v==="1")return;try{sessionStorage.setItem("l02-vinheta","1")}catch(e){}d.className+=" vin-on"+(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?" vin-calma":"");var ok=function(){d.className+=" fontes"};try{Promise.race([document.fonts.load("500 40px 'Playfair Display'"),new Promise(function(r){setTimeout(r,1200)})]).then(ok,ok)}catch(e){ok()}}catch(e){}})(document.documentElement);</script>
+<link rel="preload" as="image" href="assets/retrato.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css?v=54a4b8da">
+<link rel="stylesheet" href="css/tema.css?v=0aa06fc9">
+<!-- sem JavaScript tudo funciona, menos a troca de versão (o botão some); carregamento e vinheta não existem -->
+<noscript><style>.modo,.vin{display:none!important}</style></noscript>
+</head>
+<body>
+
+<!-- a seta (desenho escolhido pelo tema; no hover e no foco o traço cresce e a ponta avança) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-seta" viewBox="0 0 32 12" overflow="visible">
+    <path d="M2 6H25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" style="transform-origin:2px 6px;transform:scaleX(var(--seta-s,1))"/>
+    <path d="M20.5 1.5 25 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="transform:translateX(var(--seta-x,0px))"/>
+  </symbol>
+</svg>
+
+<!-- CARREGAMENTO + VINHETA (uma vez por sessão): o nome sobe de dentro da máscara, o contador e a barra mostram o
+     progresso real; depois o anel de luz se desenha em volta do nome e a cortina sobe abrindo a página.
+     "Pular" ou qualquer toque, tecla ou rolagem leva direto à página. A abertura já está pintada atrás. -->
+<div class="vin" id="vin">
+  <svg class="vin-anel" viewBox="0 0 200 200" fill="none" aria-hidden="true"><circle class="vin-aro" cx="100" cy="100" r="96" pathLength="1" transform="rotate(-90 100 100)"/></svg>
+  <div class="vin-txt" aria-hidden="true">
+    <div class="vin-nome"><span>Clínica Pele e Olhos</span></div>
+    <div class="vin-sub"><span>Oftalmologia e dermatologia</span></div>
+  </div>
+  <div class="vin-base" aria-hidden="true"><span class="vin-num" id="vin-num">0</span><i class="vin-barra"><b id="vin-barra"></b></i></div>
+  <button class="vin-pular" id="vin-pular" type="button">Pular</button>
+</div>
+
+<a class="pular" href="#links">Pular para o conteúdo</a>
+
+<!-- fios verticais: quase invisíveis, somem nas pontas e ocupam a tela inteira -->
+<div class="fios" aria-hidden="true"></div>
+
+<!-- TOPO: transparente e sem caixa; a etiqueta fixa de PRÉVIA numa ponta e o ícone de versão na outra -->
+<div class="topo" id="topo-bar">
+  <span class="previa">PRÉVIA</span>
+  <button class="ic modo" id="modo" type="button" aria-label="Mudar para a versão clara">
+    <svg class="i-lua" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a7.6 7.6 0 1 0 10.2 10.2Z"/></svg>
+    <svg class="i-sol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+  </button>
+</div>
+
+<div class="col">
+<!-- O conteúdo da coluna é gerado a partir dos dados da página (não edite à mão entre os marcadores).
+     É a versão publicada: a página abre montada, sem depender de JavaScript. -->
+<!-- lk:inicio -->
+<header class="ab" id="topo" style="--fig-r:1.0000">
+  <div class="ab-cena">
+    <div class="conj">
+      <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"></i></div>
+      <div class="disco"><div class="ab-par" id="par"><div class="ab-masc">
+        <img class="ab-fig" src="assets/retrato.webp" alt="O logo pele &amp; olhos, em letras de metal dourado e cobre, na parede da recepção da clínica." width="540" height="540" decoding="async" fetchpriority="high">
+      </div></div></div>
+    </div>
+  </div>
+  <div class="ab-txt">
+    <h1 class="ab-nome" aria-label="Clínica Pele e Olhos"><span class="lin" aria-hidden="true"><span class="l" style="--i:0">C</span><span class="l" style="--i:1">l</span><span class="l" style="--i:2">í</span><span class="l" style="--i:3">n</span><span class="l" style="--i:4">i</span><span class="l" style="--i:5">c</span><span class="l" style="--i:6">a</span></span> <span class="lin" aria-hidden="true"><em><span class="l" style="--i:5">P</span><span class="l" style="--i:6">e</span><span class="l" style="--i:7">l</span><span class="l" style="--i:8">e</span> <span class="l" style="--i:10">e</span> <span class="l" style="--i:12">O</span><span class="l" style="--i:13">l</span><span class="l" style="--i:14">h</span><span class="l" style="--i:15">o</span><span class="l" style="--i:16">s</span></em></span></h1>
+    <p class="ab-linha">Oftalmologia e dermatologia</p>
+    <p class="ab-local">Vila Velha · ES</p>
+    <a class="bt ab-bt" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agende sua consulta <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    <a class="ver" href="#links">Ver os links <i aria-hidden="true"></i></a>
+  </div>
+</header>
+
+<main id="links" tabindex="-1">
+<div class="trilho">
+
+<section class="sec tom-b" id="olhos" aria-labelledby="t-olhos">
+  <span class="etq rv">Olhos</span>
+  <h2 class="rv tit" id="t-olhos"><span class="pal"><span style="--i:0">Cuidado</span></span> <span class="pal"><span style="--i:1">com</span></span> <span class="pal"><span style="--i:2">os</span></span> <span class="pal"><span style="--i:3"><em>olhos.</em></span></span></h2>
+  <p class="tipo servs-acao rv">Agendar pelo WhatsApp</p>
+  <ul class="servs">
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Consulta%20oftalmol%C3%B3gica." target="_blank" rel="noopener" aria-label="Consulta oftalmológica: agendar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">01</span>
+        <strong class="serv-nome">Consulta oftalmológica</strong>
+        <span class="serv-txt">Com o Dr. Leonardo Cravo, oftalmologista · RQE 10969.</span>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Catarata." target="_blank" rel="noopener" aria-label="Catarata: agendar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">02</span>
+        <strong class="serv-nome">Catarata</strong>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Retina%20cir%C3%BArgica." target="_blank" rel="noopener" aria-label="Retina cirúrgica: agendar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">03</span>
+        <strong class="serv-nome">Retina cirúrgica</strong>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Cirurgia%20refrativa." target="_blank" rel="noopener" aria-label="Cirurgia refrativa: agendar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">04</span>
+        <strong class="serv-nome">Cirurgia refrativa</strong>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Ceratocone%20e%20anel%20intraestromal." target="_blank" rel="noopener" aria-label="Ceratocone e anel intraestromal: agendar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">05</span>
+        <strong class="serv-nome">Ceratocone e anel intraestromal</strong>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec lado-d" id="pele" aria-labelledby="t-pele">
+  <span class="etq rv">Pele</span>
+  <h2 class="rv tit" id="t-pele"><span class="pal"><span style="--i:0">Cuidado</span></span> <span class="pal"><span style="--i:1">com</span></span> <span class="pal"><span style="--i:2">a</span></span> <span class="pal"><span style="--i:3"><em>pele.</em></span></span></h2>
+  <p class="tipo servs-acao rv">Marcar pelo WhatsApp</p>
+  <ul class="servs">
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Dermatologia%20cl%C3%ADnica." target="_blank" rel="noopener" aria-label="Dermatologia clínica: marcar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">01</span>
+        <strong class="serv-nome">Dermatologia clínica</strong>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Dermatologia%20est%C3%A9tica." target="_blank" rel="noopener" aria-label="Dermatologia estética: marcar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">02</span>
+        <strong class="serv-nome">Dermatologia estética</strong>
+        <span class="serv-txt">Equipamentos da clínica: Sylfirm X, Laser ZYE + CO₂ Erbium e Oligio.</span>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Dermatologia%20cir%C3%BArgica." target="_blank" rel="noopener" aria-label="Dermatologia cirúrgica: marcar pelo whatsapp. Abre em outra aba.">
+        <span class="serv-n" aria-hidden="true">03</span>
+        <strong class="serv-nome">Dermatologia cirúrgica</strong>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<section class="sec tom-b" id="agenda" aria-labelledby="t-agenda">
+  <span class="etq rv">Agenda</span>
+  <h2 class="rv tit" id="t-agenda"><span class="pal"><span style="--i:0">Quando</span></span> <span class="pal"><span style="--i:1">e</span></span> <span class="pal"><span style="--i:2"><em>onde.</em></span></span></h2>
+  <div class="agenda painel rv">
+    <dl class="ag-linhas">
+      <div><dt>Segunda a sexta</dt><dd>08:00 às 19:00</dd></div>
+      <div><dt>Telefone fixo</dt><dd>(27) 3535-3530</dd></div>
+      <div><dt>WhatsApp</dt><dd>(27) 99244-2236</dd></div>
+    </dl>
+    <p class="ag-end">Ed. Smart Office · Rua Henrique Moscoso, 863, sala 1103 · Centro, Vila Velha (ES)</p>
+    <a class="bt ag-bt" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    <a class="ag-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Pele%20e%20Olhos%20Vila%20Velha" target="_blank" rel="noopener">Como chegar</a>
+  </div>
+</section>
+
+<section class="sec lado-d" id="redes" aria-labelledby="t-redes">
+  <span class="etq rv">Redes</span>
+  <h2 class="rv tit" id="t-redes"><span class="pal"><span style="--i:0">Onde</span></span> <span class="pal"><span style="--i:1"><em>acompanhar.</em></span></span></h2>
+  <ul class="redes">
+    <li class="rv">
+      <a class="rede" href="https://www.instagram.com/peleeolhos/" target="_blank" rel="noopener">
+        <span class="rede-v">@peleeolhos</span>
+        <span class="rede-n">Instagram</span>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+    <li class="rv">
+      <a class="rede" href="https://www.facebook.com/peleeolhos" target="_blank" rel="noopener">
+        <span class="rede-v">Pele e Olhos</span>
+        <span class="rede-n">Facebook</span>
+        <i class="vai" aria-hidden="true"></i>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<nav class="idx" id="idx" aria-label="Partes da página">
+  <div class="idx-trilho">
+    <i class="idx-pil" aria-hidden="true"></i>
+    <a href="#topo" data-sec="topo"><i></i><span>Início</span></a>
+    <a href="#links" data-sec="links"><i></i><span>Links</span></a>
+    <a href="#olhos" data-sec="olhos"><i></i><span>Olhos</span></a>
+    <a href="#pele" data-sec="pele"><i></i><span>Pele</span></a>
+    <a href="#agenda" data-sec="agenda"><i></i><span>Agenda</span></a>
+    <a href="#redes" data-sec="redes"><i></i><span>Redes</span></a>
+  </div>
+</nav>
+
+</div>
+
+<section class="cf lado-d" id="falar" aria-labelledby="t-falar">
+  <i class="cf-anel" aria-hidden="true"></i>
+  <h2 class="rv tit cf-tit" id="t-falar"><span class="pal"><span style="--i:0">Fale</span></span> <span class="pal"><span style="--i:1">com</span></span> <span class="pal"><span style="--i:2">a</span></span> <span class="pal"><span style="--i:3"><em>clínica.</em></span></span></h2>
+  <a class="bt cf-bt rv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Enviar mensagem <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+</section>
+
+</main>
+
+<footer class="rod">
+  <div class="rod-nome" aria-hidden="true" style="--rod-k:0.0988"><span>Clínica Pele e Olhos</span></div>
+  <p class="rod-adv" aria-hidden="true">Oftalmologia e&nbsp;dermatologia</p>
+  <div class="rod-linha">
+    <span>Clínica Pele e Olhos · Diretor técnico: Dr. Leonardo Cravo, CRM-ES 16089, RQE 10969 (Oftalmologia)</span>
+    <span>Página de apresentação. Só vira oficial com a aprovação da clínica.</span>
+  </div>
+  <div class="rod-fim"><span>© Clínica Pele e Olhos</span></div>
+</footer>
+
+<!-- lk:fim -->
+</div>
+
+<script src="js/dados.js?v=44ca26bc" defer></script>
+<script src="js/monta.js?v=d5c4f22a" defer></script>
+<script src="js/main.js?v=60956466" defer></script>
+</body>
+</html>
