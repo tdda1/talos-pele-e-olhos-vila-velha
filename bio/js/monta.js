@@ -31,7 +31,8 @@
       capa: { largura: 290, altura: 387, rotulo: 'capa' },
       mini: { largura: 202, altura: 252, rotulo: 'miniatura' },
       casaFoto: { largura: 940, altura: 940, rotulo: 'foto da casa' },  // quadrada, na largura do texto (até 470 px)
-      sobreFoto: { largura: 760, altura: 760, rotulo: 'foto do sobre mim' }  // recorte com fundo transparente, até 380 px de largura
+      sobreFoto: { largura: 760, altura: 760, rotulo: 'foto do sobre mim' },
+      capaVideo: { largura: 928, altura: 522, rotulo: 'capa do vídeo' }   // 16:9 na largura do texto (até 464 px); a maxresdefault do YouTube tem 1280 × 720  // recorte com fundo transparente, até 380 px de largura
     },
     // o retrato muda de tamanho conforme a composição da abertura: o mínimo é o dobro do maior tamanho em que aparece
     retratoPor: {
@@ -196,8 +197,11 @@
     videos: function (b) {
       return cabeca(b) + '  <ul class="videos">\n' + (b.itens || []).map(function (v) {
         return '    <li class="rv">\n' +
+          // vídeo com capa (D13: YouTube com a imagem do vídeo): a capa 16:9 na largura do texto, com o selo de tocar
+          (v.capa && v.capa.src ? '      <a class="video video-capa" href="' + esc(v.link) + '"' + externo(v.link) + '>\n' +
+          '        <span class="capa-v">' + img(v.capa, { alt: '' }) + '<i class="tocar" aria-hidden="true"></i></span>\n' :
           '      <a class="video" href="' + esc(v.link) + '"' + externo(v.link) + '>\n' +
-          '        <span class="mini">' + (v.mini ? img(v.mini) : '') + '</span>\n' +
+          '        <span class="mini">' + (v.mini ? img(v.mini) : '') + '</span>\n') +
           '        <span class="video-txt"><span class="tipo">' + esc(v.origem) + '</span><strong class="video-nome">' + esc(v.titulo) + '</strong></span>\n' +
           '        ' + VAI + '\n' +
           '      </a>\n' +
@@ -261,7 +265,8 @@
       var link = String(b.link || '').trim() || zap({ numero: D.principal.numero, mensagem: b.mensagem || D.principal.mensagem });
       return cabeca(b) + '  <div class="agenda painel rv">\n' +
         '    <dl class="ag-linhas">\n' + (b.itens || []).map(function (x) {
-          return '      <div><dt>' + esc(x.rotulo) + '</dt><dd>' + esc(x.valor) + '</dd></div>';
+          // o rótulo e o valor não quebram depois de palavra de 1–2 letras nem antes do "·" ("Timbó" / "· SC" saía em 2 linhas)
+          return '      <div><dt>' + junto(esc(x.rotulo)) + '</dt><dd>' + junto(esc(x.valor)) + '</dd></div>';
         }).join('\n') + '\n    </dl>\n' +
         (b.endereco ? '    <p class="ag-end">' + esc(b.endereco) + '</p>\n' : '') +
         '    <a class="bt ag-bt" href="' + esc(link) + '"' + externo(link) + '>' + esc(b.botao) + ' ' + SETA + '</a>\n' +
@@ -314,6 +319,8 @@
 
   // palavra de até 2 letras (e, de, da, do, &amp;, ·) presa à seguinte por espaço que não quebra
   function cola(t) { return String(t).replace(/(^|\s)((?:&amp;|·|[A-Za-zÀ-ÿ]{1,2})) (?=\S)/g, '$1$2&nbsp;'); }
+  // rótulos curtos (agenda): além da cola, o "·" também não abre linha ("Timbó" / "· SC")
+  function junto(t) { return cola(t).replace(/ ·/g, '&nbsp;·'); }
   // o registro no conselho (OAB, CRM e RQE, CRO, CRP...), obrigatório na publicidade de quem tem conselho
   function registro(D) { return String(D.perfil.registro != null ? D.perfil.registro : (D.perfil.oab || '')).trim(); }
   function rodape(D) {
@@ -410,6 +417,15 @@
         if ((+f.largura || 0) < rs.largura || (+f.altura || 0) < rs.altura) p.push({ campo: 'blocos.' + bi + '.foto', onde: o + ' · foto', msg: 'a foto tem ' + f.largura + ' × ' + f.altura + ' px; pede pelo menos ' + rs.largura + ' × ' + rs.altura + ' px' });
         if (!String(f.alt || '').trim()) p.push({ campo: 'blocos.' + bi + '.foto.alt', onde: o + ' · foto', msg: 'falta a descrição da foto' });
       }
+    });
+    // capa de vídeo (16:9): régua de 2×
+    (D.blocos || []).forEach(function (b, bi) {
+      if (b.tipo !== 'videos') return;
+      (b.itens || []).forEach(function (v, ii) {
+        var c = v.capa, rv = REGRAS.imagens.capaVideo;
+        if (c && c.src && !/^data:/.test(String(c.src)) && ((+c.largura || 0) < rv.largura || (+c.altura || 0) < rv.altura))
+          p.push({ campo: 'blocos.' + bi + '.itens.' + ii + '.capa', onde: 'Vídeos · ' + (v.titulo || 'vídeo ' + (ii + 1)), msg: 'a capa tem ' + c.largura + ' × ' + c.altura + ' px; pede pelo menos ' + rv.largura + ' × ' + rv.altura + ' px (no YouTube, a maxresdefault)' });
+      });
     });
     // a foto da seção da casa (opcional) também tem régua
     (D.blocos || []).forEach(function (b, bi) {

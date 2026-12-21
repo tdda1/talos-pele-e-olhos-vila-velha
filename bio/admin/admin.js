@@ -412,7 +412,8 @@
             campo({ rotulo: 'Título do vídeo', c: base + '.titulo', tipo: 'area', limite: L.videoTitulo, oab: oabId }),
             campo({ rotulo: 'Origem', c: base + '.origem', limite: L.videoOrigem, dica: 'Ex.: Instagram, YouTube' }),
             campo({ rotulo: 'Link', c: base + '.link', tipo: 'link', limite: L.link }),
-            campoImagem({ rotulo: 'Miniatura', c: base + '.mini', regra: 'mini' })
+            campoImagem({ rotulo: 'Miniatura (reels, 4:5)', c: base + '.mini', regra: 'mini' }),
+            campoImagem({ rotulo: 'Capa larga (YouTube, 16:9; opcional, no lugar da miniatura)', c: base + '.capa', regra: 'capaVideo' })
           ];
         }
       }));

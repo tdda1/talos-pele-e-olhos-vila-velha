@@ -1,0 +1,101 @@
+/* @tema
+   nome: peleolhos
+   composicao: tipo
+   fontes: cliente
+   fonte-titulo: Comfortaa
+   fonte-texto: Lexend
+   fonte-origem: google
+   fonte-titulo-eixos: wght@300;400;500;600
+   fonte-texto-eixos: wght@300;400;500;600
+   seta: simples
+   cursor: nenhum
+   cor: #2E1220
+   fundo: arcos
+   secoes: abertas
+   distribuicao: centrada
+*/
+/* Tema PELE E OLHOS: a identidade da própria clínica, medida em 21/12 (IMAGENS.md, "Identidade do cliente").
+   - Logo "pele & olhos" em metal dourado (#C69B66, #A48D66, #916E3A): o ouro do aro, dos números e dos detalhes.
+   - Artes do Instagram: o degradê do branco ao rosé (#BD9A99, #B3868D) e ao vinho (#975062, #995165) da arte de
+     apresentação; as etiquetas camelo e oliva-dourado (#A98B69, #93805F); o letreiro creme-dourado dos reels de 2026
+     (#F6E7B2), que vira o botão da versão escura.
+   - Versão escura em vinho profundo, com luz vinho e arcos dourados; versão clara no branco-rosado da arte, com o
+     vinho da marca nos destaques e no botão.
+   - Títulos em Comfortaa, o traço fino e redondo do logo (o "o" circular, o "e" de barra reta, o "p" redondo); texto
+     em Lexend, a geométrica larga equivalente à letra das artes (sem itálico nas duas: o destaque vai na cor).
+   - Fundo de ARCOS concêntricos com o logo no centro, como a íris do "o" de olhos; tudo CENTRADO no eixo do logo.
+   Seções abertas, sem caixa em volta de texto; cantos 22/30/16. */
+:root{
+  --vinho:#975062;        /* o vinho das artes (borda da arte de apresentação) */
+  --vinho-2:#6E3446;
+  --noite:#2E1220;        /* fundo da versão escura: o vinho das artes, profundo */
+  --noite-2:#381827;
+  --sup:#46202F;
+  --dia:#FBF4F2;          /* fundo da versão clara: o branco-rosado da arte */
+  --dia-2:#F4E6E3;
+  --tinta-e:#FBF1EE;
+  --apoio-e:#E6CDD0;      /* o rosé claro da arte (#BD9A99), aberto para ler no vinho */
+  --apoio-c:#6F4B55;
+  --tinta-c:#3B1826;
+  --ouro:#E0BC86;         /* o metal do logo (#C69B66), aceso para o fundo escuro */
+  --ouro-c:#6F5124;       /* o metal do logo (#916E3A), fechado para o fundo claro: 4,94:1 medido no centro dos arcos (portão, 21/12) */
+  --creme:#F6E7B2;        /* o letreiro dos reels de 2026 */
+  --serifa:'Comfortaa',ui-rounded,'Varela Round',system-ui,sans-serif;
+  --sans:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --canto:22px;
+  --canto-g:30px;
+  --canto-p:16px;
+  --sombra-cartao:none;
+  --sel-f:var(--ouro);--sel-t:var(--noite);
+  --pular-f:var(--tinta-e);--pular-t:var(--noite);
+  --previa-f:rgba(46,18,32,.86);--previa-borda:var(--ouro);--previa-t:var(--tinta-e);
+  --halo-1:240,208,210;--halo-2:226,190,135;
+  --capa-f:#1E0B15;--ct-f:var(--vinho-2);--ct-t:#FFF6F3;--ct-a:#F1D9DC;--mini-f:var(--sup);
+  --idx-f:var(--sup);--idx-t:var(--tinta-e);--idx-t-on:var(--noite);--idx-brilho:var(--ouro);
+  --faixa-f:var(--sup);--faixa-t:var(--tinta-e);--faixa-a:var(--ouro);
+  --pn-a:var(--vinho);--pn-b:var(--vinho-2);--pn-tinta:#FFF6F3;--pn-apoio:#F1D9DC;--pn-realce:#FFE3C2;
+  --pn-bt-f:var(--creme);--pn-bt-t:#4A1A2B;--pn-bt-h:#FFF3CC;--pn-brilho:#F3D6A6;--pn-aro:rgba(255,246,243,.9);
+  --tela-f:var(--noite);--veu-dlg:rgba(46,18,32,.72)
+}
+html[data-modo="escuro"]{--base:var(--noite);--alt:var(--noite-2);--painel-c:var(--sup);--tinta:var(--tinta-e);--apoio:var(--apoio-e);--realce:#EFCE98;
+  --macio:rgba(251,241,238,.06);--macio-2:rgba(251,241,238,.12);--guia:rgba(230,205,208,.1);--cartao:var(--sup);
+  --bt-f:var(--creme);--bt-t:#4A1A2B;--bt-h:#FFF3CC;--luz:rgba(224,188,134,.08);--folha:var(--sup);--brilho:var(--ouro);--erro:#F4A9A6;--aro:rgba(246,231,178,.9);--aro-luz:246,231,178;--veu:46,18,32;--veu-a:.6;
+  --luz-frente:var(--luz);--dlg-f:var(--sup);--anel-campo:rgba(230,205,208,.6);--erro-p:#F4A9A6;
+  --fundo-luz-a:rgba(151,80,98,.46);--fundo-luz-b:rgba(198,155,102,.16);--fundo-alto:#3B1729;--fundo-baixo:#200C16;--fundo-grade:rgba(230,205,208,.045);
+  --fundo-arco:rgba(224,188,134,.15);
+  --part-a:rgba(224,188,134,.55);--part-b:rgba(239,206,152,.4);--alt-vela:rgba(56,24,39,.5);--linha-sec:rgba(230,205,208,.17)}
+html[data-modo="claro"]{--base:var(--dia);--alt:var(--dia-2);--painel-c:#FFFFFF;--tinta:var(--tinta-c);--apoio:var(--apoio-c);--realce:var(--vinho);
+  --macio:rgba(59,24,38,.05);--macio-2:rgba(59,24,38,.1);--guia:rgba(59,24,38,.1);--cartao:#FFFFFF;
+  --sombra-cartao:0 1px 2px rgba(59,24,38,.06),0 6px 14px -6px rgba(59,24,38,.12),0 18px 36px -18px rgba(110,52,70,.2);
+  --bt-f:var(--vinho);--bt-t:#FFF8F5;--bt-h:#7E3F51;--luz:rgba(122,90,40,.07);--folha:#FFFFFF;--brilho:var(--ouro-c);--erro:#9C2F3A;--aro:var(--vinho);--aro-luz:151,80,98;--veu:251,244,242;--veu-a:.62;
+  --luz-frente:rgba(255,255,255,.95);--dlg-f:#FFFFFF;--anel-campo:rgba(59,24,38,.5);--erro-p:#9C2F3A;
+  --fundo-luz-a:rgba(151,80,98,.10);--fundo-luz-b:rgba(169,139,105,.18);--fundo-alto:#F5E7E4;--fundo-baixo:#FBF4F2;--fundo-grade:rgba(110,52,70,.05);
+  --fundo-arco:rgba(151,80,98,.14);
+  --part-a:rgba(122,90,40,.4);--part-b:rgba(151,80,98,.28);--alt-vela:rgba(244,230,227,.55);--linha-sec:rgba(59,24,38,.14)}
+
+/* desta página ---------------------------------------------------------------------------------------------------
+   a Comfortaa e a Lexend não têm itálico: o navegador não inventa um; o destaque do nome e dos títulos sai reto, só na
+   cor (ouro na escura, vinho na clara), como as duas cores de metal do logo */
+html{font-synthesis-style:none}
+/* o nome em minúsculas, como o logotipo "pele & olhos"; o leitor de tela continua lendo o nome certo (aria-label) */
+.ab-nome .lin{text-transform:lowercase}
+/* o traço fino do logo: o nome e os títulos num peso mais leve que o do molde */
+.ab-nome{font-weight:400;letter-spacing:-.03em}
+h2{font-weight:400;letter-spacing:-.02em}
+/* composição "tipo" centrada: o logo maior (o "olho" da página), no eixo e no CENTRO dos arcos do fundo.
+   - o nome cabe na coluna: "pele e olhos" na Comfortaa mede 5,9 vezes o corpo (390: 56 px; computador: 74 px);
+   - o centro dos arcos desce para 30% da tela, o ponto em que o logo e o nome enchem a abertura: a camada fixa dos
+     arcos (o molde a desenha a 22% da altura dela) fica 36,36vh mais alta que a tela, e 22% de 136,36vh = 30vh;
+   - o alto do círculo fica a 30vh menos o raio (nunca sob o topo fixo) */
+html[data-comp="tipo"]{--nome:clamp(44px,14.4vw,min(12vh,74px));--logo-d:clamp(150px,48vw,200px);--arco-y:30vh}
+html[data-fundo="arcos"] body::before,html[data-fundo="arcos"] body::after{bottom:-36.36vh}
+html[data-comp="tipo"] .ab{align-content:start}
+html[data-comp="tipo"] .ab-cena{padding-top:max(calc(var(--h-topo) + 12px),calc(var(--arco-y) - var(--logo-d) / 2))}
+html[data-comp="tipo"] .conj{width:var(--logo-d);height:var(--logo-d)}
+html[data-comp="tipo"][data-dist="centrada"] .conj{margin:0 auto}
+html[data-comp="tipo"] .ab-fig{--foco:50% 50%}
+html[data-comp="tipo"] .ab-bt{margin-top:30px}
+html[data-comp="tipo"] .ver{margin-top:14px}
+/* a seção da clínica (o link para o site) no mesmo eixo centrado dos títulos */
+html[data-dist="centrada"] .casa{text-align:center}
+html[data-dist="centrada"] .casa-txt{margin-left:auto;margin-right:auto}

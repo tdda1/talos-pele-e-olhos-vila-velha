@@ -53,6 +53,13 @@ window.LK_DADOS = {
       ]
     },
     {
+      // o site institucional da clínica fica na raiz do mesmo endereço; esta página mora em /bio/
+      id: 'escritorio', tipo: 'escritorio', visivel: true, indice: 'Site',
+      etiqueta: 'A clínica', nome: 'Pele & Olhos', complemento: 'Clínica',
+      texto: 'Oftalmologia e dermatologia no Centro de Vila Velha.',
+      botao: 'Ver o site', link: '../index.html'
+    },
+    {
       id: 'agenda', tipo: 'agenda', visivel: true, indice: 'Agenda',
       etiqueta: 'Agenda', titulo: 'Quando e *onde.*',
       itens: [
