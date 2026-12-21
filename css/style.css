@@ -190,6 +190,7 @@ html[data-modo="escuro"] .ld-olho{background:radial-gradient(ellipse 50% 50% at 
 .topo::before{content:"";position:absolute;inset:0;background:var(--fundo);border-bottom:1px solid var(--linha);opacity:0;transition:opacity .4s}
 .topo.rolou::before,.topo.menu-on::before{opacity:1}
 .topo>*{position:relative}
+.cta-mais{margin-left:.3em}
 .marca{display:block;flex:none;width:136px;height:43px;min-height:44px;padding:0}
 .menu{display:flex;gap:clamp(18px,2.4vw,40px)}
 .menu a{position:relative;padding:10px 0;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;opacity:.88;transition:opacity .3s}
