@@ -20,7 +20,7 @@
       cursoNome: 40, cursoAssunto: 48, videoTitulo: 110, videoOrigem: 24,
       escritorioNome: 30, escritorioComplemento: 20, escritorioTexto: 90,
       rede: 24, endereco: 32, seguidores: 10, chamadaTitulo: 30, chamadaBotao: 24, link: 300,
-      servicoNome: 34, servicoTexto: 90, agendaRotulo: 24, agendaValor: 28, agendaEndereco: 110, indice: 12,
+      servicoNome: 34, servicoTexto: 90, servicoCorpo: 160, agendaRotulo: 24, agendaValor: 28, agendaEndereco: 110, indice: 12,
       sobreAbertura: 120, sobreParagrafo: 260, sobreDestaque: 120, sobreFato: 120, sobreAtendimento: 110
     },
     // quantos itens cabem em cada bloco
@@ -243,22 +243,29 @@
         (fatos && fatos.length ? '  <div class="sobre-fatos rv">' + (b.fatos.rotulo ? '<span class="tipo">' + esc(b.fatos.rotulo) + '</span>' : '') + '<ul>' + fatos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>\n' : '') +
         (b.atendimento ? '  <p class="sobre-at rv"><i aria-hidden="true"></i>' + esc(b.atendimento) + '</p>\n' : '');
     },
-    // serviços: cada cartão abre o WhatsApp com a mensagem do serviço (sem preço: o valor fica para a conversa)
+    // serviços: cada cartão abre o conteúdo do serviço na própria página (o que é, para quem, como funciona), sem
+    // WhatsApp no cartão; um caminho só de dúvida pode vir depois da lista (b.duvida)
     servicos: function (b, D) {
-      var msg = String(b.mensagem || 'Olá! Vim pela sua página de links e quero saber sobre {servico}.');
-      var acao = esc(b.acao || 'Perguntar pelo WhatsApp');
-      return cabeca(b) + (ABERTAS ? '  <p class="tipo servs-acao rv">' + acao + '</p>\n' : '') + '  <ul class="servs">\n' + (b.itens || []).map(function (it, i) {
-        var link = zap({ numero: D.principal.numero, mensagem: msg.replace(/\{servico\}/g, it.nome || '') });
+      var acao = esc(b.acao || 'Toque para saber mais');
+      var duv = '';
+      if (b.duvida && String(b.duvida.texto || '').trim()) {
+        duv = '  <a class="duvida rv" id="duvida" href="' + esc(zap({ numero: D.principal.numero, mensagem: b.duvida.mensagem || D.principal.mensagem })) +
+          '" target="_blank" rel="noopener">' + esc(b.duvida.texto) + ' ' + SETA + '</a>\n';
+      }
+      return cabeca(b) + (ABERTAS ? '  <p class="tipo servs-acao rv">' + acao + '</p>\n' : '') + '  <ul class="servs">\n' + (b.itens || []).map(function (it) {
+        var corpo = [['O que é.', it.oque], ['Para quem.', it.paraquem], ['Como funciona.', it.como]].filter(function (x) { return String(x[1] || '').trim(); })
+          .map(function (x) { return '        <p><b>' + x[0] + '</b> ' + esc(x[1]) + '</p>\n'; }).join('');
         return '    <li class="rv">\n' +
-          '      <a class="serv" href="' + esc(link) + '" target="_blank" rel="noopener" aria-label="' + esc(it.nome + ': ' + String(b.acao || 'perguntar pelo WhatsApp').toLowerCase() + '. Abre em outra aba.') + '">\n' +
-          '        <span class="serv-n" aria-hidden="true">' + (i < 9 ? '0' : '') + (i + 1) + '</span>\n' +
-          '        <strong class="serv-nome">' + esc(it.nome) + '</strong>\n' +
-          (it.texto ? '        <span class="serv-txt">' + esc(it.texto) + '</span>\n' : '') +
-          (ABERTAS ? '' : '        <span class="tipo serv-acao">' + acao + '</span>\n') +
-          '        ' + VAI + '\n' +
-          '      </a>\n' +
+          '      <details class="serv" data-servico="' + esc(it.nome) + '">\n' +
+          '        <summary>\n' +
+          '          <strong class="serv-nome">' + esc(it.nome) + '</strong>\n' +
+          (it.texto ? '          <span class="serv-txt">' + esc(it.texto) + '</span>\n' : '') +
+          '          ' + VAI + '\n' +
+          '        </summary>\n' +
+          (corpo ? '        <div class="serv-corpo">\n' + corpo + '        </div>\n' : '') +
+          '      </details>\n' +
           '    </li>';
-      }).join('\n') + '\n  </ul>\n';
+      }).join('\n') + '\n  </ul>\n' + duv;
     },
     // agenda: dias e horários, endereço e o botão de agendar (link próprio ou o WhatsApp do botão principal)
     agenda: function (b, D) {
@@ -313,7 +320,8 @@
     return '<section class="cf lado-d" id="falar" aria-labelledby="t-falar">\n' +
       '  <i class="cf-anel" aria-hidden="true"></i>\n' +
       '  <h2 class="rv tit cf-tit" id="t-falar">' + palavras(D.chamada.titulo) + '</h2>\n' +
-      '  <a class="bt cf-bt rv" href="' + esc(zap(D.principal)) + '" target="_blank" rel="noopener">' + esc(D.chamada.botao) + ' ' + SETA + '</a>\n' +
+      (D.chamada.subtitulo ? '  <p class="cf-sub rv">' + esc(D.chamada.subtitulo) + '</p>\n' : '') +
+      '  <a class="bt cf-bt rv" href="' + esc(zap({ numero: D.principal.numero, mensagem: D.chamada.mensagem || D.principal.mensagem })) + '" target="_blank" rel="noopener">' + esc(D.chamada.botao) + ' ' + SETA + '</a>\n' +
       '</section>';
   }
 

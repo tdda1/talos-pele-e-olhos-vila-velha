@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-modo="escuro" data-comp="tipo" data-fundo="arcos" data-secoes="abertas" data-dist="centrada">
+<html lang="pt-BR" data-modo="claro" data-comp="tipo" data-fundo="arcos" data-secoes="abertas" data-dist="centrada">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,8 +13,7 @@
 <meta property="og:site_name" content="Clínica Pele e Olhos">
 <meta property="og:title" content="Clínica Pele e Olhos | Oftalmologia e dermatologia">
 <meta property="og:description" content="Oftalmologia e dermatologia">
-<meta property="og:image" content="https://tdda1.github.io/talos-pele-e-olhos-vila-velha/bio/assets/og.jpg">
-<meta property="og:url" content="https://tdda1.github.io/talos-pele-e-olhos-vila-velha/bio/">
+<meta property="og:image" content="assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,9 +30,14 @@
      Sem este script não há vinheta: a abertura aparece direto. -->
 <script>(function(d){try{var q=location.search.match(/[?&]modo=(claro|escuro)\b/),m=q?q[1]:localStorage.getItem("l02-modo");if(m==="escuro"||m==="claro")d.setAttribute("data-modo",m)}catch(e){}
 try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;var v=null;try{v=sessionStorage.getItem("l02-vinheta")}catch(e){}if(v==="1")return;try{sessionStorage.setItem("l02-vinheta","1")}catch(e){}d.className+=" vin-on"+(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?" vin-calma":"");var ok=function(){d.className+=" fontes"};try{Promise.race([document.fonts.load("500 40px 'Comfortaa'"),new Promise(function(r){setTimeout(r,1200)})]).then(ok,ok)}catch(e){ok()}}catch(e){}})(document.documentElement);</script>
-<link rel="preload" as="image" href="assets/retrato.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="css/base.css?v=f07e823c">
-<link rel="stylesheet" href="css/tema.css?v=53d91ba3">
+<link rel="preload" as="image" href="assets/logo-parede.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css?v=d49580e7">
+<link rel="stylesheet" href="css/tema.css?v=761fa5ce">
+<link rel="stylesheet" href="css/v4.css?v=404">
+<link rel="stylesheet" href="css/v41.css?v=410">
+<link rel="stylesheet" href="css/v42.css?v=420">
+<link rel="stylesheet" href="css/v43.css?v=a2e60d61">
+<link rel="stylesheet" href="css/v44.css?v=441">
 <!-- sem JavaScript tudo funciona, menos a troca de versão (o botão some); carregamento e vinheta não existem -->
 <noscript><style>.modo,.vin{display:none!important}</style></noscript>
 </head>
@@ -79,6 +83,7 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
      É a versão publicada: a página abre montada, sem depender de JavaScript. -->
 <!-- lk:inicio -->
 <header class="ab" id="topo" style="--fig-r:1.0000">
+  <div class="ab-placa" aria-hidden="true"><img class="ab-logo" src="assets/logo-parede.webp" alt="" width="560" height="450" decoding="async" fetchpriority="high"></div>
   <div class="ab-cena">
     <div class="conj">
       <div class="anel-mov" id="anel" aria-hidden="true"><i class="anel"></i></div>
@@ -101,44 +106,74 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
 
 <section class="sec tom-b" id="olhos" aria-labelledby="t-olhos">
   <span class="etq rv">Olhos</span>
-  <h2 class="rv tit" id="t-olhos"><span class="pal"><span style="--i:0">Cuidado</span></span> <span class="pal"><span style="--i:1">com</span></span> <span class="pal"><span style="--i:2">os</span></span> <span class="pal"><span style="--i:3"><em>olhos.</em></span></span></h2>
-  <p class="tipo servs-acao rv">Agendar pelo WhatsApp</p>
+  <h2 class="rv tit" id="t-olhos"><span class="pal"><span style="--i:0">Saúde</span></span> <span class="pal"><span style="--i:1">dos</span></span> <span class="pal"><span style="--i:2"><em>olhos.</em></span></span></h2>
+  <p class="tipo servs-acao rv">Toque para ver como funciona</p>
   <ul class="servs">
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Consulta%20oftalmol%C3%B3gica." target="_blank" rel="noopener" aria-label="Consulta oftalmológica: agendar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">01</span>
-        <strong class="serv-nome">Consulta oftalmológica</strong>
-        <span class="serv-txt">Com o Dr. Leonardo Cravo, oftalmologista · RQE 10969.</span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Consulta oftalmológica">
+        <summary>
+          <strong class="serv-nome">Consulta oftalmológica</strong>
+          <span class="serv-txt">Com o Dr. Leonardo Cravo, oftalmologista · RQE 10969.</span>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> A avaliação completa da visão e da saúde dos olhos.</p>
+          <p><b>Para quem.</b> Quem precisa de óculos ou lentes, sente desconforto nos olhos ou quer fazer a revisão anual.</p>
+          <p><b>Como funciona.</b> Conversa, medida do grau e exame do fundo do olho; ao final, o médico explica os próximos passos.</p>
+        </div>
+      </details>
     </li>
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Catarata." target="_blank" rel="noopener" aria-label="Catarata: agendar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">02</span>
-        <strong class="serv-nome">Catarata</strong>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Catarata">
+        <summary>
+          <strong class="serv-nome">Catarata</strong>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> O cristalino, a lente natural do olho, fica opaco com o tempo.</p>
+          <p><b>Para quem.</b> Quem nota a visão embaçada, ofuscamento à noite ou troca de grau com frequência.</p>
+          <p><b>Como funciona.</b> A consulta confirma o diagnóstico; quando indicada, a cirurgia troca o cristalino por uma lente artificial.</p>
+        </div>
+      </details>
     </li>
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Retina%20cir%C3%BArgica." target="_blank" rel="noopener" aria-label="Retina cirúrgica: agendar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">03</span>
-        <strong class="serv-nome">Retina cirúrgica</strong>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Retina cirúrgica">
+        <summary>
+          <strong class="serv-nome">Retina cirúrgica</strong>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> O cuidado das doenças da retina, o fundo do olho.</p>
+          <p><b>Para quem.</b> Quem tem descolamento, buraco macular, sangramento no olho ou foi encaminhado por outro médico.</p>
+          <p><b>Como funciona.</b> Exames de imagem mostram a retina; o tratamento é definido na consulta, caso a caso.</p>
+        </div>
+      </details>
     </li>
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Cirurgia%20refrativa." target="_blank" rel="noopener" aria-label="Cirurgia refrativa: agendar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">04</span>
-        <strong class="serv-nome">Cirurgia refrativa</strong>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Cirurgia refrativa">
+        <summary>
+          <strong class="serv-nome">Cirurgia refrativa</strong>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> A correção de miopia, hipermetropia e astigmatismo com laser.</p>
+          <p><b>Para quem.</b> Quem tem o grau estável e quer depender menos dos óculos.</p>
+          <p><b>Como funciona.</b> Exames da córnea dizem se a cirurgia é indicada; a decisão é tomada junto com o médico.</p>
+        </div>
+      </details>
     </li>
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Ceratocone%20e%20anel%20intraestromal." target="_blank" rel="noopener" aria-label="Ceratocone e anel intraestromal: agendar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">05</span>
-        <strong class="serv-nome">Ceratocone e anel intraestromal</strong>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Ceratocone e anel intraestromal">
+        <summary>
+          <strong class="serv-nome">Ceratocone e anel intraestromal</strong>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> O ceratocone afina a córnea e muda o formato dela, como um cone.</p>
+          <p><b>Para quem.</b> Quem tem a visão distorcida, troca muito de grau ou já tem o diagnóstico.</p>
+          <p><b>Como funciona.</b> O mapa da córnea acompanha a evolução; o anel intraestromal é um dos tratamentos, indicado na consulta.</p>
+        </div>
+      </details>
     </li>
   </ul>
 </section>
@@ -146,38 +181,56 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
 <section class="sec lado-d" id="pele" aria-labelledby="t-pele">
   <span class="etq rv">Pele</span>
   <h2 class="rv tit" id="t-pele"><span class="pal"><span style="--i:0">Cuidado</span></span> <span class="pal"><span style="--i:1">com</span></span> <span class="pal"><span style="--i:2">a</span></span> <span class="pal"><span style="--i:3"><em>pele.</em></span></span></h2>
-  <p class="tipo servs-acao rv">Marcar pelo WhatsApp</p>
+  <p class="tipo servs-acao rv">Toque para saber mais</p>
   <ul class="servs">
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Dermatologia%20cl%C3%ADnica." target="_blank" rel="noopener" aria-label="Dermatologia clínica: marcar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">01</span>
-        <strong class="serv-nome">Dermatologia clínica</strong>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Dermatologia clínica">
+        <summary>
+          <strong class="serv-nome">Dermatologia clínica</strong>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> O cuidado da pele, do cabelo e das unhas.</p>
+          <p><b>Para quem.</b> Quem tem acne, manchas, alergias, queda de cabelo ou quer examinar pintas.</p>
+          <p><b>Como funciona.</b> Consulta com exame da pele; o tratamento é explicado e acompanhado nos retornos.</p>
+        </div>
+      </details>
     </li>
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Dermatologia%20est%C3%A9tica." target="_blank" rel="noopener" aria-label="Dermatologia estética: marcar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">02</span>
-        <strong class="serv-nome">Dermatologia estética</strong>
-        <span class="serv-txt">Equipamentos da clínica: Sylfirm X, Laser ZYE + CO₂ Erbium e Oligio.</span>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Dermatologia estética">
+        <summary>
+          <strong class="serv-nome">Dermatologia estética</strong>
+          <span class="serv-txt">Equipamentos da clínica: Sylfirm X, Laser ZYE + CO₂ Erbium e Oligio.</span>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> Tratamentos para a qualidade da pele.</p>
+          <p><b>Para quem.</b> Quem quer cuidar de manchas, textura, flacidez ou cicatrizes.</p>
+          <p><b>Como funciona.</b> O plano é montado na consulta, depois da avaliação da pele.</p>
+        </div>
+      </details>
     </li>
     <li class="rv">
-      <a class="serv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20agendar%3A%20Dermatologia%20cir%C3%BArgica." target="_blank" rel="noopener" aria-label="Dermatologia cirúrgica: marcar pelo whatsapp. Abre em outra aba.">
-        <span class="serv-n" aria-hidden="true">03</span>
-        <strong class="serv-nome">Dermatologia cirúrgica</strong>
-        <i class="vai" aria-hidden="true"></i>
-      </a>
+      <details class="serv" data-servico="Dermatologia cirúrgica">
+        <summary>
+          <strong class="serv-nome">Dermatologia cirúrgica</strong>
+          <i class="vai" aria-hidden="true"></i>
+        </summary>
+        <div class="serv-corpo">
+          <p><b>O que é.</b> Pequenas cirurgias na pele, feitas na clínica.</p>
+          <p><b>Para quem.</b> Quem precisa retirar pintas, cistos ou lipomas.</p>
+          <p><b>Como funciona.</b> Com anestesia local, quando indicada; o material retirado pode seguir para análise.</p>
+        </div>
+      </details>
     </li>
   </ul>
+  <a class="duvida rv" id="duvida" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20tenho%20uma%20d%C3%BAvida%20sobre%20um%20tratamento." target="_blank" rel="noopener">Tirar uma dúvida pelo WhatsApp <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
 </section>
 
 <section class="sec tom-b" id="escritorio" aria-labelledby="t-escritorio">
-  <h2 class="etq rv" id="t-escritorio">A clínica</h2>
   <div class="casa painel rv">
-    <p class="casa-nome">Pele <em>&amp;</em> Olhos <small>Clínica</small></p>
-    <p class="casa-txt">Oftalmologia e dermatologia no Centro de Vila Velha.</p>
+    <h2 class="casa-tit" id="t-escritorio">Seus olhos e sua pele, no mesmo endereço.</h2>
+    <p class="casa-txt">No Centro de Vila Velha, do exame de vista ao cuidado da pele.</p>
     <a class="bt casa-bt" href="../index.html">Ver o site <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
   </div>
 </section>
@@ -192,14 +245,14 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
       <div><dt>WhatsApp</dt><dd>(27) 99244-2236</dd></div>
     </dl>
     <p class="ag-end">Ed. Smart Office · Rua Henrique Moscoso, 863, sala 1103 · Centro, Vila Velha (ES)</p>
-    <a class="bt ag-bt" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar consulta <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+    <a class="bt ag-bt" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20saber%20os%20pr%C3%B3ximos%20hor%C3%A1rios%20livres." target="_blank" rel="noopener">Consultar horários livres <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
     <a class="ag-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Cl%C3%ADnica%20Pele%20e%20Olhos%20Vila%20Velha" target="_blank" rel="noopener">Como chegar</a>
   </div>
 </section>
 
 <section class="sec tom-b" id="redes" aria-labelledby="t-redes">
   <span class="etq rv">Redes</span>
-  <h2 class="rv tit" id="t-redes"><span class="pal"><span style="--i:0">Onde</span></span> <span class="pal"><span style="--i:1"><em>acompanhar.</em></span></span></h2>
+  <h2 class="rv tit" id="t-redes"><span class="pal"><span style="--i:0">Acompanhe</span></span> <span class="pal"><span style="--i:1">a</span></span> <span class="pal"><span style="--i:2"><em>rotina.</em></span></span></h2>
   <ul class="redes">
     <li class="rv">
       <a class="rede" href="https://www.instagram.com/peleeolhos/" target="_blank" rel="noopener">
@@ -234,28 +287,28 @@ try{if(location.search.indexOf("sem-vinheta")>-1||location.hash.length>1)return;
 </div>
 
 <section class="cf lado-d" id="falar" aria-labelledby="t-falar">
-  <i class="cf-anel" aria-hidden="true"></i>
-  <h2 class="rv tit cf-tit" id="t-falar"><span class="pal"><span style="--i:0">Fale</span></span> <span class="pal"><span style="--i:1">com</span></span> <span class="pal"><span style="--i:2">a</span></span> <span class="pal"><span style="--i:3"><em>clínica.</em></span></span></h2>
-  <a class="bt cf-bt rv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Enviar mensagem <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+  <h2 class="rv tit cf-tit" id="t-falar"><span class="pal"><span style="--i:0">Sua</span></span> <span class="pal"><span style="--i:1">consulta</span></span> <span class="pal"><span style="--i:2">começa</span></span> <span class="pal"><span style="--i:3">por</span></span> <span class="pal"><span style="--i:4">aqui.</span></span></h2>
+  <p class="cf-sub rv">Somos 5 estrelas no Google.</p>
+  <a class="bt cf-bt rv" href="https://wa.me/5527992442236?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Cl%C3%ADnica%20Pele%20e%20Olhos%20e%20quero%20falar%20com%20a%20recep%C3%A7%C3%A3o." target="_blank" rel="noopener">Falar com a recepção <svg class="seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
 </section>
 
 </main>
 
 <footer class="rod">
-  <div class="rod-nome" aria-hidden="true" style="--rod-k:0.0988"><span>Clínica Pele e Olhos</span></div>
-  <p class="rod-adv" aria-hidden="true">Oftalmologia e&nbsp;dermatologia</p>
+  <p class="rod-txt">Clínica Pele e Olhos</p>
   <div class="rod-linha">
-    <span>Clínica Pele e Olhos · Diretor técnico: Dr. Leonardo Cravo, CRM-ES 16089, RQE 10969 (Oftalmologia)</span>
+    <span>Diretor técnico: Dr. Leonardo Cravo, CRM-ES 16089, RQE 10969 (Oftalmologia)</span>
     <span>Página de apresentação. Só vira oficial com a aprovação da clínica.</span>
   </div>
-  <div class="rod-fim"><span>© Clínica Pele e Olhos</span></div>
+  <div class="rod-fim"><span>© 2026</span></div>
 </footer>
 
 <!-- lk:fim -->
 </div>
 
-<script src="js/dados.js?v=a5a252c4" defer></script>
-<script src="js/monta.js?v=7402ae42" defer></script>
+<script src="js/dados.js?v=594a12d1" defer></script>
+<script src="js/monta.js?v=79b3d422" defer></script>
 <script src="js/main.js?v=60956466" defer></script>
+<script src="js/v43.js?v=8653b860" defer></script>
 </body>
 </html>

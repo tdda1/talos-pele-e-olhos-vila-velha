@@ -30,26 +30,51 @@ window.LK_DADOS = {
   blocos: [
     {
       id: 'olhos', tipo: 'servicos', visivel: true, indice: 'Olhos',
-      etiqueta: 'Olhos', titulo: 'Cuidado com os *olhos.*',
-      mensagem: 'Olá! Vim pela página da Clínica Pele e Olhos e quero agendar: {servico}.',
-      acao: 'Agendar pelo WhatsApp',
+      etiqueta: 'Olhos', titulo: 'Saúde dos *olhos.*',
+      // o cartão abre o conteúdo do serviço na própria página; o WhatsApp fica fora do cartão
+      acao: 'Toque para ver como funciona',
       itens: [
-        { nome: 'Consulta oftalmológica', texto: 'Com o Dr. Leonardo Cravo, oftalmologista · RQE 10969.' },
-        { nome: 'Catarata', texto: '' },
-        { nome: 'Retina cirúrgica', texto: '' },
-        { nome: 'Cirurgia refrativa', texto: '' },
-        { nome: 'Ceratocone e anel intraestromal', texto: '' }
+        { nome: 'Consulta oftalmológica', texto: 'Com o Dr. Leonardo Cravo, oftalmologista · RQE 10969.',
+          oque: 'A avaliação completa da visão e da saúde dos olhos.',
+          paraquem: 'Quem precisa de óculos ou lentes, sente desconforto nos olhos ou quer fazer a revisão anual.',
+          como: 'Conversa, medida do grau e exame do fundo do olho; ao final, o médico explica os próximos passos.' },
+        { nome: 'Catarata', texto: '',
+          oque: 'O cristalino, a lente natural do olho, fica opaco com o tempo.',
+          paraquem: 'Quem nota a visão embaçada, ofuscamento à noite ou troca de grau com frequência.',
+          como: 'A consulta confirma o diagnóstico; quando indicada, a cirurgia troca o cristalino por uma lente artificial.' },
+        { nome: 'Retina cirúrgica', texto: '',
+          oque: 'O cuidado das doenças da retina, o fundo do olho.',
+          paraquem: 'Quem tem descolamento, buraco macular, sangramento no olho ou foi encaminhado por outro médico.',
+          como: 'Exames de imagem mostram a retina; o tratamento é definido na consulta, caso a caso.' },
+        { nome: 'Cirurgia refrativa', texto: '',
+          oque: 'A correção de miopia, hipermetropia e astigmatismo com laser.',
+          paraquem: 'Quem tem o grau estável e quer depender menos dos óculos.',
+          como: 'Exames da córnea dizem se a cirurgia é indicada; a decisão é tomada junto com o médico.' },
+        { nome: 'Ceratocone e anel intraestromal', texto: '',
+          oque: 'O ceratocone afina a córnea e muda o formato dela, como um cone.',
+          paraquem: 'Quem tem a visão distorcida, troca muito de grau ou já tem o diagnóstico.',
+          como: 'O mapa da córnea acompanha a evolução; o anel intraestromal é um dos tratamentos, indicado na consulta.' }
       ]
     },
     {
       id: 'pele', tipo: 'servicos', visivel: true, indice: 'Pele',
       etiqueta: 'Pele', titulo: 'Cuidado com a *pele.*',
-      mensagem: 'Olá! Vim pela página da Clínica Pele e Olhos e quero agendar: {servico}.',
-      acao: 'Marcar pelo WhatsApp',
+      acao: 'Toque para saber mais',
+      // um caminho só de dúvida, depois da lista; leva o nome do último serviço aberto
+      duvida: { texto: 'Tirar uma dúvida pelo WhatsApp', mensagem: 'Olá! Vim pela página da Clínica Pele e Olhos e tenho uma dúvida sobre um tratamento.' },
       itens: [
-        { nome: 'Dermatologia clínica', texto: '' },
-        { nome: 'Dermatologia estética', texto: 'Equipamentos da clínica: Sylfirm X, Laser ZYE + CO₂ Erbium e Oligio.' },
-        { nome: 'Dermatologia cirúrgica', texto: '' }
+        { nome: 'Dermatologia clínica', texto: '',
+          oque: 'O cuidado da pele, do cabelo e das unhas.',
+          paraquem: 'Quem tem acne, manchas, alergias, queda de cabelo ou quer examinar pintas.',
+          como: 'Consulta com exame da pele; o tratamento é explicado e acompanhado nos retornos.' },
+        { nome: 'Dermatologia estética', texto: 'Equipamentos da clínica: Sylfirm X, Laser ZYE + CO₂ Erbium e Oligio.',
+          oque: 'Tratamentos para a qualidade da pele.',
+          paraquem: 'Quem quer cuidar de manchas, textura, flacidez ou cicatrizes.',
+          como: 'O plano é montado na consulta, depois da avaliação da pele.' },
+        { nome: 'Dermatologia cirúrgica', texto: '',
+          oque: 'Pequenas cirurgias na pele, feitas na clínica.',
+          paraquem: 'Quem precisa retirar pintas, cistos ou lipomas.',
+          como: 'Com anestesia local, quando indicada; o material retirado pode seguir para análise.' }
       ]
     },
     {
@@ -68,14 +93,14 @@ window.LK_DADOS = {
         { rotulo: 'WhatsApp', valor: '(27) 99244-2236' }
       ],
       endereco: 'Ed. Smart Office · Rua Henrique Moscoso, 863, sala 1103 · Centro, Vila Velha (ES)',
-      botao: 'Agendar consulta', link: '',
-      mensagem: 'Olá! Vim pela página da Clínica Pele e Olhos e gostaria de agendar uma consulta.',
+      botao: 'Consultar horários livres', link: '',
+      mensagem: 'Olá! Vim pela página da Clínica Pele e Olhos e quero saber os próximos horários livres.',
       mapa: 'https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica%20Pele%20e%20Olhos%20Vila%20Velha',
       textoMapa: 'Como chegar'
     },
     {
       id: 'redes', tipo: 'redes', visivel: true,
-      etiqueta: 'Redes', titulo: 'Onde *acompanhar.*',
+      etiqueta: 'Redes', titulo: 'Acompanhe a *rotina.*',
       itens: [
         { rede: 'Instagram', endereco: '@peleeolhos', seguidores: '', link: 'https://www.instagram.com/peleeolhos/' },
         { rede: 'Facebook', endereco: 'Pele e Olhos', seguidores: '', link: 'https://www.facebook.com/peleeolhos' }
@@ -84,8 +109,10 @@ window.LK_DADOS = {
   ],
   chamada: {
     visivel: true,
-    titulo: 'Fale com a *clínica.*',
-    botao: 'Enviar mensagem'
+    titulo: 'Sua consulta começa por aqui.',
+    subtitulo: 'Somos 5 estrelas no Google.',
+    botao: 'Falar com a recepção',
+    mensagem: 'Olá! Vim pela página da Clínica Pele e Olhos e quero falar com a recepção.'
   },
   rodape: { nota: 'Página de apresentação. Só vira oficial com a aprovação da clínica.' }
 };

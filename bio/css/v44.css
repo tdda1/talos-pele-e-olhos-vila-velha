@@ -1,0 +1,12 @@
+/* v4.4 · primeira tela no computador: o nome, a linha, o botão e o "ver os links" ficam na mesma coluna do resto da página (como no celular) */
+@media (min-width:600px){
+  .ab-txt{align-self:center;width:var(--col);max-width:100%;padding-left:var(--pad);padding-right:var(--pad)}
+  .ver{margin-right:0}
+}
+/* v4.4 · vãos: antes de "Quando e onde." e antes do fecho, no ritmo das outras seções */
+#escritorio{padding-bottom:clamp(8px,2vh,17px)}
+#redes{padding-bottom:clamp(8px,2vh,17px)}
+.trilho{padding-bottom:0}
+#falar{padding-top:clamp(48px,8vh,72px)}
+/* v4.4 · a faixa da especialidade encosta na mesma margem direita do nome (uma regra antiga a centralizava) */
+html .ab .ab-linha{margin-right:0}

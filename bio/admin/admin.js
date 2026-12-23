@@ -40,7 +40,7 @@
     return e;
   }
   function pega(c) { return c.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, estado); }
-  function poe(c, v) { var p = c.split('.'), o = estado; for (var i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = v; }
+  function poe(c, v) { var p = c.split('.'), o = estado; for (var i = 0; i < p.length - 1; i++) { if (o[p[i]] == null) o[p[i]] = {}; o = o[p[i]]; } o[p[p.length - 1]] = v; }
   function idDe(c) { return 'f-' + c.replace(/\./g, '-'); }
   function fonte(src) { return /^(data:|https?:|blob:)/.test(src) ? src : '../' + src; }
   function semAst(t) { return String(t || '').replace(/\*/g, ''); }
@@ -441,8 +441,9 @@
       return [notaOab(oabId),
         campo({ rotulo: 'Etiqueta', c: 'blocos.' + bi + '.etiqueta', limite: L.etiqueta, oab: oabId }),
         campo({ rotulo: 'Título', c: 'blocos.' + bi + '.titulo', limite: L.titulo, dica: 'A palavra entre asteriscos sai em itálico.', oab: oabId }),
-        campo({ rotulo: 'Mensagem de cada serviço', c: 'blocos.' + bi + '.mensagem', tipo: 'area', limite: L.mensagem, oab: oabId, dica: 'Vai escrita no WhatsApp. {servico} vira o nome do serviço tocado.' }),
-        campo({ rotulo: 'Texto da ação', c: 'blocos.' + bi + '.acao', limite: L.botao, dica: 'Aparece em cada cartão. Ex.: Perguntar pelo WhatsApp' })
+        campo({ rotulo: 'Texto da ação', c: 'blocos.' + bi + '.acao', limite: L.botao, dica: 'Aparece acima dos cartões. Ex.: Toque para saber mais. O cartão abre o conteúdo do serviço, sem WhatsApp.' }),
+        campo({ rotulo: 'Link de dúvida · texto (opcional)', c: 'blocos.' + bi + '.duvida.texto', limite: L.botao, oab: oabId, dica: 'Um link só, depois da lista. Vazio: sem link.' }),
+        campo({ rotulo: 'Link de dúvida · mensagem', c: 'blocos.' + bi + '.duvida.mensagem', tipo: 'area', limite: L.mensagem, oab: oabId, dica: 'Vai escrita no WhatsApp. Use uma mensagem diferente das outras da página.' })
       ].concat(itensEd({
         b: b, bi: bi, max: R.maximo.servicos, textoMais: 'Acrescentar serviço', campoFoco: 'nome',
         rotulo: function (it, i) { return 'Serviço ' + (i + 1); },
@@ -451,7 +452,10 @@
         campos: function (base) {
           return [
             campo({ rotulo: 'Nome', c: base + '.nome', limite: L.servicoNome, oab: oabId }),
-            campo({ rotulo: 'Texto curto (opcional)', c: base + '.texto', tipo: 'area', limite: L.servicoTexto, oab: oabId, dica: 'Sem preço e sem promessa de resultado.' })
+            campo({ rotulo: 'Texto curto (opcional)', c: base + '.texto', tipo: 'area', limite: L.servicoTexto, oab: oabId, dica: 'Sem preço e sem promessa de resultado.' }),
+            campo({ rotulo: 'O que é', c: base + '.oque', tipo: 'area', limite: L.servicoCorpo || 160, oab: oabId, dica: 'Aparece quando o cartão abre.' }),
+            campo({ rotulo: 'Para quem', c: base + '.paraquem', tipo: 'area', limite: L.servicoCorpo || 160, oab: oabId }),
+            campo({ rotulo: 'Como funciona', c: base + '.como', tipo: 'area', limite: L.servicoCorpo || 160, oab: oabId, dica: 'Sem preço e sem promessa de resultado.' })
           ];
         }
       }));
@@ -654,7 +658,8 @@
       chave: chave('a chamada final', 'chamada.visivel'),
       corpo: [notaOab(oabC),
         campo({ rotulo: 'Título', c: 'chamada.titulo', limite: L.chamadaTitulo, oab: oabC, dica: 'A palavra entre asteriscos sai em itálico: Fale *comigo.*' }),
-        campo({ rotulo: 'Texto do botão', c: 'chamada.botao', limite: L.chamadaBotao, oab: oabC, dica: 'Use um texto diferente do botão principal.' })]
+        campo({ rotulo: 'Texto do botão', c: 'chamada.botao', limite: L.chamadaBotao, oab: oabC, dica: 'Use um texto diferente do botão principal.' }),
+        campo({ rotulo: 'Mensagem do botão', c: 'chamada.mensagem', tipo: 'area', limite: L.mensagem, oab: oabC, dica: 'Vai escrita no WhatsApp. Use uma mensagem diferente das outras da página.' })]
     }));
 
     editor.appendChild(el('div', { classe: 'editor-pe' }, [

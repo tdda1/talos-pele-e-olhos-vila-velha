@@ -1,0 +1,9 @@
+/* Pele e Olhos v4.2 · a nota do Google como texto comum abaixo do título */
+.cf-pre{display:none}
+.cf-sub{margin:14px 0 0;font:400 16px/1.4 var(--sans);color:inherit;opacity:.86;text-align:center;align-self:center}
+/* rodapé: o nome em texto comum (sem imitar o logotipo) e o vão entre o botão e o rodapé menor */
+.rod-txt{margin:0;padding:0 var(--lado);font:600 18px/1.3 var(--sans);letter-spacing:.01em;color:var(--vinho-t)}
+html[data-modo="escuro"] .rod-txt{color:#FFF6F3}
+html[data-secoes="abertas"] .cf{padding-bottom:clamp(32px,5vh,44px)}
+.rod{padding-top:clamp(20px,3vh,28px)}
+.rod-txt+.rod-linha{margin-top:14px}

@@ -1,0 +1,40 @@
+/* Pele e Olhos v4.1 · ajustes de 23/12
+   1) redes: a seta fina de Olhos e Pele no lugar do círculo;
+   2) fecho e rodapé na voz das artes: a etiqueta oliva "Somos 5 estrelas no Google" (a do CRM na arte),
+      o título reto em Comfortaa e a assinatura "pele & olhos" em minúscula, como o logo da parede; o nome só 1 vez;
+   3) a clínica: um título que diz o que ela é, sem repetir o nome. */
+
+/* 1) redes: a mesma seta fina dos serviços */
+.rede{border-radius:0;background:transparent;box-shadow:none;padding:18px 0;border-bottom:1px solid rgba(198,155,102,.55)}
+.rede .vai{position:relative;width:30px;height:12px;border-radius:0;box-shadow:none;
+  background:linear-gradient(var(--brilho),var(--brilho)) 0 50%/100% 1px no-repeat}
+.rede .vai::before{content:"";position:absolute;inset:auto;right:0;top:50%;width:8px;height:8px;border-radius:0;
+  background:none;border-top:1px solid var(--brilho);border-right:1px solid var(--brilho);transform:translateY(-50%) rotate(45deg)}
+.rede .vai::after{display:none}
+
+/* 3) a clínica: o título é a frase, à esquerda, com o fio dourado embaixo */
+.casa-tit{position:relative;margin:0;max-width:14ch;font:500 clamp(30px,8.4vw,38px)/1.12 var(--serifa);letter-spacing:-.01em;color:var(--tinta)}
+.casa-tit::after{content:"";display:block;width:56px;height:1px;margin-top:20px;background:var(--brilho)}
+html[data-dist="centrada"] .casa-tit{margin-left:auto;margin-right:auto}
+html[data-dist="centrada"] .casa-tit::after{margin-left:auto;margin-right:auto}
+
+/* 2) fecho: a etiqueta oliva da arte sobre o título reto */
+.cf-anel{display:none}
+.cf-pre{position:relative;align-self:flex-end;margin:0 0 18px;padding:7px 12px;background:var(--oliva);color:#FFFFFF;
+  font:500 14px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.cf-tit,.cf-tit em{font-style:normal}
+.cf-tit{font-size:clamp(40px,11vw,54px);line-height:1.02}
+
+/* 2) rodapé: a assinatura do logo, em minúscula */
+.rod-nome,.rod-adv{display:none}
+.rod-assina{margin:0;padding:0 var(--lado);font:500 clamp(34px,10vw,46px)/1 var(--serifa);letter-spacing:-.01em;color:var(--vinho-t)}
+.rod-assina b{font-weight:500;color:var(--brilho)}
+html[data-modo="escuro"] .rod-assina{color:#FFF6F3}
+
+/* ajuste da captura 12h5x: a etiqueta no eixo do título centrado; um fio só nas redes; o vão entre a clínica e as redes menor */
+html[data-dist="centrada"] .cf-pre,.cf-pre{align-self:center}
+#redes .redes{border-top:0}
+#redes{padding-top:clamp(40px,6vh,56px)}
+html[data-secoes="abertas"] #redes .rede{border-top:0;padding:18px 0}
+html[data-secoes="abertas"] #redes .redes{border-bottom:0}
+.rod{padding-top:clamp(28px,5vh,48px)}

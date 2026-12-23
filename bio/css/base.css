@@ -693,3 +693,34 @@ html[data-secoes="abertas"] :is(.item,.video,.rede,.serv,.dest,.casa):focus-visi
   .topo,.vin,.idx,.fios,.cur{display:none!important}
   .rv-on .rv,.rv-on .tit .pal>span{opacity:1!important;transform:none!important}
 }
+
+/* T26 (23/12/2026): no celular nenhum texto abaixo de 14 px e o texto corrido em 16 px. Só o tamanho muda; nas
+   maiúsculas espaçadas o espaço entre letras diminui um pouco para a linha caber na mesma largura */
+.pular:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.etq{font-size:14px;letter-spacing:.16em}
+.tipo{font-size:14px;letter-spacing:.12em}
+.previa{font-size:14px;letter-spacing:.14em}
+.ab-local{font-size:14px;letter-spacing:.22em}
+.ver{margin-top:8px;font-size:14px;letter-spacing:.12em}
+.vin-sub{font-size:14px;letter-spacing:.3em}
+.vin-pular{font-size:14px;letter-spacing:.12em}
+.casa-nome small{font-size:14px;letter-spacing:.3em}
+.ct-a{font-size:14px;letter-spacing:.12em}
+.item-ass,.casa-lista span,.ag-linhas dt,.rede-n,.rede-dado,.rod-linha span+span,.rod-fim,.faixa-rascunho{font-size:14px}
+.ag-mapa{font-size:14px;letter-spacing:.12em}
+.idx a{font-size:14px;letter-spacing:.1em}
+.rod-adv{font-size:14px;letter-spacing:.36em;padding-left:.36em}
+.ab-linha,.sobre-txt,.sobre-fatos li,.sobre-at,.casa-txt,.ag-end{font-size:16px}
+/* T26: na barra de baixo que rola de lado, o item que aparece cortado mostra mais da metade (dá para tocar) e o
+   seguinte começa fora da tela. Antes, o 4º item ficava com 30 px à vista em 360–412 e o centro dele não recebia o toque */
+@media (max-width:374.98px){.idx-trilho{--pil:calc((100vw - 24px) / 2.6)}}
+@media (min-width:375px) and (max-width:479.98px){.idx-trilho{--pil:calc((100vw - 24px) / 3.6)}}
+
+/* Trava do dono (23/12/2026): sem pílula e título numa cor e num estilo. Cada tema dá a forma própria em
+   --forma (botões), --forma-barra (barra de seções), --forma-aba (aba e itens da barra) e --forma-p (selo, "ver os
+   links", mapa, etiquetas e "pular"); nenhum canto passa da metade da altura da peça */
+.bt,.bt:focus-visible{border-radius:var(--forma,10px)}
+@media (max-width:899.98px){.idx{border-radius:var(--forma-barra,10px)}}
+.idx a,.idx a:focus-visible,.idx-pil{border-radius:var(--forma-aba,8px)}
+.previa,.ver,.ver:focus-visible,.ag-mapa,.ag-mapa:focus-visible,.casa-lista span,.pular,.vin-pular,.vin-pular:focus-visible{border-radius:var(--forma-p,6px)}
+h1 em,h2 em,h3 em,.casa-nome em,html[data-destaque] .tit em{font-family:inherit;font-style:normal;font-weight:inherit;font-size:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}

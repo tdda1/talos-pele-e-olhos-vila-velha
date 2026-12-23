@@ -1,0 +1,85 @@
+/* Pele e Olhos v4.0 · a identidade da clínica (23/12)
+   - material: a parede de ripas claras da recepção (ripas desenhadas no passo da foto, ~15 px);
+   - elemento: o logo "pele & olhos" da parede, em FOTO (nada redesenhado), no alto, como na arte de apresentação;
+   - tom: o degradê da arte da Dra. Thamiles, da parede clara ao rosé, SEM chegar ao vinho; o vinho fica no texto
+     (nome, cidade, botão) e a etiqueta oliva-dourada (a do CRM na arte) leva a especialidade;
+   - Olhos e Pele em dois blocos: Olhos na parede clara; Pele numa faixa de ponta a ponta no rosé.
+   Sem caixa em volta de texto (D11), sem número, sem círculo, títulos numa cor só. A versão escura segue a variação
+   vinho profundo do tema. */
+
+:root{--ripa-c:#F4EFEA;--ripa-s:#E2D8CE;--ripa-l:#FCFAF7;--oliva:#7D6A4C;--rose:#D9AEB6;--rose-c:#ECD3D7;--vinho-t:#6E3446}
+
+/* fundo da página: as ripas, tom sobre tom (sem arcos) */
+html[data-fundo="arcos"] body::before{
+  background:repeating-linear-gradient(90deg,var(--ripa-c) 0 13px,var(--ripa-s) 13px 14px,var(--ripa-l) 14px 15px)}
+html[data-fundo="arcos"] body::after{display:none}
+html[data-modo="escuro"][data-fundo="arcos"] body::before{
+  background:linear-gradient(rgba(46,18,32,.9),rgba(46,18,32,.9)),
+    repeating-linear-gradient(90deg,var(--ripa-c) 0 13px,var(--ripa-s) 13px 14px,var(--ripa-l) 14px 15px)}
+.fios{display:none}
+
+/* ---------- abertura: a parede, o logo no alto, o degradê claro → rosé da arte, o nome em vinho ---------- */
+.ab{display:flex!important;flex-direction:column;min-height:100vh;min-height:100svh;padding:0!important}
+.ab::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--ripa-c) 0 13px,var(--ripa-s) 13px 14px,var(--ripa-l) 14px 15px)}
+.ab::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(150deg,rgba(236,211,215,0) 26%,rgba(236,211,215,.62) 50%,rgba(222,182,190,.9) 72%,var(--rose) 100%)}
+html[data-modo="escuro"] .ab::before{
+  background:linear-gradient(rgba(46,18,32,.78),rgba(46,18,32,.78)),
+    repeating-linear-gradient(90deg,var(--ripa-c) 0 13px,var(--ripa-s) 13px 14px,var(--ripa-l) 14px 15px)}
+html[data-modo="escuro"] .ab::after{background:linear-gradient(150deg,rgba(46,18,32,0) 34%,rgba(110,52,70,.55) 62%,#4A1E30 100%)}
+.ab-cena{display:none!important}
+.ab-placa{position:relative;z-index:2;align-self:center;width:min(280px,calc(100vw - 64px));margin:calc(var(--h-topo,64px) + 28px) 0 0}
+.ab-logo{display:block;width:100%;height:auto;
+  -webkit-mask-image:radial-gradient(ellipse 60% 58% at 50% 47%,#000 72%,transparent 100%);
+  mask-image:radial-gradient(ellipse 60% 58% at 50% 47%,#000 72%,transparent 100%);
+  animation:ab-surge .9s var(--ease) .2s both}
+html[data-modo="escuro"] .ab-logo{filter:brightness(.62) contrast(1.2)}
+.ab-txt{grid-area:auto;margin-top:auto!important;justify-items:end;text-align:right;padding:28px 24px calc(14px + env(safe-area-inset-bottom))}
+.ab-txt::before{display:none!important}
+.ab-nome{font:600 clamp(38px,11vw,46px)/1.02 var(--sans);letter-spacing:-.015em;color:var(--vinho-t)}
+.ab-nome .lin{display:block;text-transform:none}
+.ab-nome em{font-style:normal;color:inherit}
+.ab-linha{max-width:none;margin-top:14px;padding:7px 12px;background:var(--oliva);color:#FFFFFF;
+  font:500 14px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.ab-local{margin-top:12px;color:var(--vinho-t);font:500 14px/1.4 var(--sans);letter-spacing:.24em}
+.ab-bt{justify-self:stretch;margin-top:24px}
+.ver{justify-self:end;margin-right:-16px;color:var(--vinho-t);border-radius:var(--forma-p)}
+.ver i{background:var(--vinho-t)}
+html[data-modo="escuro"] .ab-nome,html[data-modo="escuro"] .ab-local,html[data-modo="escuro"] .ver{color:#FFF6F3}
+html[data-modo="escuro"] .ver i{background:#FFF6F3}
+
+/* ---------- títulos: Comfortaa, uma cor só ---------- */
+h2 em,html[data-destaque] .tit em{font-style:normal;color:inherit}
+
+/* ---------- serviços: nome e linha fina dourada, seta fina no lugar do círculo ---------- */
+html[data-secoes="abertas"] .servs{border-bottom:0}
+html[data-secoes="abertas"] .serv{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nome vai" "txt vai";
+  column-gap:18px;row-gap:4px;border-top:0;border-bottom:1px solid rgba(198,155,102,.55);padding:18px 0}
+.serv-n{display:none}
+.serv .vai{width:30px;height:12px;border-radius:0;box-shadow:none;
+  background:linear-gradient(var(--brilho),var(--brilho)) 0 50%/100% 1px no-repeat}
+.serv .vai::before{content:"";position:absolute;inset:auto;right:0;top:50%;width:8px;height:8px;border-radius:0;
+  background:none;border-top:1px solid var(--brilho);border-right:1px solid var(--brilho);transform:translateY(-50%) rotate(45deg)}
+
+/* Pele: faixa de ponta a ponta no rosé da arte (claro → rosé), texto em vinho */
+#pele{position:relative;isolation:isolate;padding-top:56px;padding-bottom:56px}
+#pele::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+  background:linear-gradient(160deg,var(--rose-c) 0,#E4C2C8 55%,var(--rose) 100%)}
+html[data-modo="claro"] #pele{--tinta:#4A1E30;--apoio:#5E3442;--brilho:#6F5124;--realce:var(--vinho-t)}
+html[data-modo="escuro"] #pele::before{background:linear-gradient(160deg,#4A1E30 0,#3E1828 100%)}
+#pele .serv{border-bottom-color:rgba(110,52,70,.3)}
+
+/* v4.0 · ajuste da captura 12h3x: o logo entra NA parede (multiplica: o branco da foto vira a ripa, fica o metal);
+   na escura, a parede com a luz baixa, mais clara no alto, onde o logo está; o texto alinhado à direita, como na arte */
+.ab-logo{mix-blend-mode:multiply}
+html[data-modo="escuro"] .ab-logo{filter:none}
+html[data-modo="escuro"] .ab::before{
+  background:linear-gradient(to bottom,rgba(46,18,32,.38) 0,rgba(46,18,32,.5) 38%,rgba(46,18,32,.88) 72%,rgba(46,18,32,.94) 100%),
+    repeating-linear-gradient(90deg,var(--ripa-c) 0 13px,var(--ripa-s) 13px 14px,var(--ripa-l) 14px 15px)}
+html[data-dist] .ab .ab-txt{justify-items:end;text-align:right}
+/* a mistura vai na placa: ela é o contexto de empilhamento que encosta na parede da abertura */
+.ab-logo{mix-blend-mode:normal}
+.ab-placa{mix-blend-mode:multiply}
+.ab-linha{justify-self:end}
+.ab-linha{align-self:flex-end;width:fit-content;margin-left:auto}

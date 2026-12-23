@@ -99,3 +99,20 @@ html[data-comp="tipo"] .ver{margin-top:14px}
 /* a seção da clínica (o link para o site) no mesmo eixo centrado dos títulos */
 html[data-dist="centrada"] .casa{text-align:center}
 html[data-dist="centrada"] .casa-txt{margin-left:auto;margin-right:auto}
+
+/* Forma própria (trava de 23/12): canto largo de um lado e fechado do outro, em diagonal */
+:root{--forma:18px 6px;--forma-barra:18px 6px;--forma-aba:18px 5px;--forma-p:6px 2px}
+
+/* Montagem própria por seção (trava de 23/12: nenhuma composição de título repetida entre seções).
+   Olhos: centrada, etiqueta acima, como já era. Pele: à direita, com a etiqueta puxando um fio da esquerda. Agenda:
+   centrada e menor, com a etiqueta embaixo do título. Redes: sem etiqueta, à esquerda e menor, sobre um fio */
+html[data-dist] #pele>.etq,html[data-dist] #pele>h2{text-align:right}
+html[data-dist] #pele>.etq{display:flex;align-items:center;gap:14px}
+#pele>.etq::before{content:"";flex:1;height:1px;background:currentColor;opacity:.6}
+html[data-dist] #pele>h2{font-size:38px;margin-top:10px}
+html[data-dist] #agenda{display:flex;flex-direction:column}
+html[data-dist] #agenda>*{order:3}
+html[data-dist] #agenda>h2{order:1;font-size:36px;margin-bottom:10px}
+html[data-dist] #agenda>.etq{order:2;margin-bottom:26px}
+html[data-dist] #redes>.etq{display:none}
+html[data-dist] #redes>h2{text-align:left;font-size:30px;margin-top:0;padding-bottom:14px;border-bottom:1px solid var(--apoio)}
